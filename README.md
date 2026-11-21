@@ -18,6 +18,30 @@ include displacement directions in the enumeration (the user may
 specify to displace any number of each atomic species from the
 lattice).
 
+## A JULIA SUCCESSOR: Enumlib.jl
+
+[Enumlib.jl](https://github.com/glwhart/Enumlib.jl) implements the
+same algorithms in Julia. It can be called as a library, and it also
+installs a drop-in `enum.x` (conda-forge package `enumlib.jl`) that
+reads `struct_enum.in` and writes `struct_enum.out` in the formats of
+this code, so pymatgen and other callers work unchanged. It produces
+the same structures as this code (checked one by one, up to symmetry). One deliberate difference, for
+symmetry-equivalent sublattices with overlapping label sets, is
+explained in its README.
+
+We timed both codes on the same inputs (Intel Xeon W-3245 Mac,
+November 2026). Called from Julia, Enumlib.jl was 3 to 12 times faster
+than this `enum.x`. For example, the 163,373 fcc binary structures of
+volumes 1 to 16 took 6.4 s here and 1.6 s there, and the 584,531 hcp
+ternary structures of volumes 1 to 6 took 4.5 s here and 1.3 s there.
+Its standalone `enum.x` starts the Julia runtime on every call (about
+0.85 s), so it was faster than this code on the larger cases (2.6 s
+against 6.4 s for the fcc binary case above) and slower on runs this
+code finishes in about a second.
+
+Two features exist only in this code: displacement directions
+("arrows") and two-dimensional (surface) enumeration.
+
 A discussion of the algorithm and its applications can be found in the
 following publications. If you use this code in a publication, we
 would appreciate it if you would cite the appropriate paper below. Thank you.
